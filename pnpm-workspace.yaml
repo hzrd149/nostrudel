@@ -5,5 +5,3 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - nostr-idb@6.0.0
   - applesauce-core@7.1.3
-  - applesauce-extra@7.3.0
-  - applesauce-loaders@7.2.0

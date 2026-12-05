@@ -33,6 +33,7 @@ describe("app relay authentication observations", () => {
       request: { verb: "REQ", id: "feed", filters: [{ kinds: [1] }] },
       requirement: "alice",
       missingPubkeys: ["alice"],
+      signal: new AbortController().signal,
     };
     options?.onAuthRequired?.(context);
     expect(handler).toHaveBeenCalledWith(context);
@@ -54,6 +55,7 @@ describe("app relay authentication observations", () => {
       request: { verb: "EVENT", event },
       requirement: "bob",
       missingPubkeys: ["bob"],
+      signal: new AbortController().signal,
     });
     expect(relay.authRequiredForPublish$.value).toBe(true);
     expect(relay.authRequiredForRead$.value).toBe(false);

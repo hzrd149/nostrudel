@@ -11,7 +11,6 @@ export function createResourceService(options: ResourceServiceOptions) {
       schemes: ["nostr", "https", "blossom"].map((scheme) => ({ scheme, enabled: true })),
       maxBytes: MAX_RESOURCE_BYTES,
       maxUrls: 16,
-      maxServers: 8,
     },
   });
 }
