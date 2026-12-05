@@ -45,7 +45,7 @@ export const NOSTR_BAND_TRENDING_PROFILES_URL = "https://api.nostr.band/v0/trend
 export const CORS_TEST_URL = "https://cors-test.codehappy.dev/";
 
 export const DEFAULT_SEARCH_RELAYS = relays([
-  "wss://relay.nostr.band",
+  "wss://relay.ditto.pub",
   "wss://search.nos.today",
   "wss://relay.noswhere.com",
   "wss://filter.nostr.wine",
