@@ -21,6 +21,7 @@ import {
   TabPanel,
   TabPanels,
   Tabs,
+  Text,
   Textarea,
   useDisclosure,
   useToast,
@@ -32,9 +33,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronDownIcon, ChevronUpIcon } from "../../../components/icons";
 import QrCodeSvg from "../../../components/qr-code/qr-code-svg";
 import { RelayUrlInput } from "../../../components/relay-url-input";
+import { logger } from "../../../helpers/debug";
+import useAsyncAction from "../../../hooks/use-async-action";
 import pool from "../../../services/pool";
 import { addNwcWallet, WALLET_TYPE_LABELS } from "../../../services/wallets";
 
+const log = logger.extend("AddWallet");
 const DAY = 24 * 60 * 60;
 
 /** Connection lifetimes offered for the wallet auth request, in seconds (0 means it never expires) */
@@ -57,24 +61,23 @@ function NwcQrConnect({ onConnect }: { onConnect: (uri: string) => void }) {
   const client = useMemo(() => new WalletConnect({ pool, relays: [relay], secret: generateSecretKey() }), [relay]);
 
   useEffect(() => {
-    let connected = false;
     const controller = new AbortController();
     client
       .waitForService(controller.signal)
       .then(() => {
-        connected = true;
-        if (client.connectURI) onConnect(client.connectURI);
+        if (!controller.signal.aborted && client.connectURI) onConnect(client.connectURI);
       })
-      .catch(() => {});
-    return () => {
-      if (!connected) controller.abort();
-    };
-  }, [client]);
+      .catch((error) => {
+        if (!controller.signal.aborted) log("NWC authorization failed:", error);
+      });
+    return () => controller.abort();
+  }, [client, onConnect]);
 
   const uri = useMemo(
     () =>
       client.getAuthURI({
         methods: ["get_balance", "get_info", "list_transactions", "make_invoice", "pay_invoice"],
+        notifications: ["payment_received"],
         name: "noStrudel",
         expiresAt: expiration ? Math.floor(Date.now() / 1000) + expiration : undefined,
       }),
@@ -119,23 +122,12 @@ export default function AddWalletModal({ onClose, ...props }: Omit<ModalProps, "
   const [mode, setMode] = useState<"qr" | "paste">("qr");
   const [name, setName] = useState("");
   const [uri, setUri] = useState("");
-  const [loading, setLoading] = useState(false);
 
   // Persist a connection string and close on success
-  const connect = useCallback(
-    async (connectUri: string) => {
-      setLoading(true);
-      try {
-        await addNwcWallet({ name: name.trim() || WALLET_TYPE_LABELS.nwc, uri: connectUri });
-        onClose();
-      } catch (error) {
-        if (error instanceof Error) toast({ description: error.message, status: "error" });
-      } finally {
-        setLoading(false);
-      }
-    },
-    [name, onClose, toast],
-  );
+  const { loading, run: connect } = useAsyncAction(async (connectUri: string) => {
+    await addNwcWallet({ name: name.trim() || WALLET_TYPE_LABELS.nwc, uri: connectUri });
+    onClose();
+  });
 
   const handleAdd = useCallback(() => {
     if (!uri.trim()) return toast({ description: "Paste a NWC connection string", status: "error" });
@@ -174,14 +166,21 @@ export default function AddWalletModal({ onClose, ...props }: Omit<ModalProps, "
                 <NwcQrConnect onConnect={connect} />
               </TabPanel>
               <TabPanel px="0" pt="4">
-                <Textarea
-                  placeholder="nostr+walletconnect://..."
-                  value={uri}
-                  onChange={(e) => setUri(e.target.value)}
-                  rows={3}
-                  fontFamily="mono"
-                  fontSize="sm"
-                />
+                <Flex direction="column" gap="2">
+                  <Text id="nwc-paste-permissions">
+                    When creating the connection in your wallet, allow wallet info, balance, transaction history,
+                    creating and paying invoices, and payment received notifications.
+                  </Text>
+                  <Textarea
+                    aria-label="Nostr Wallet Connect connection string"
+                    aria-describedby="nwc-paste-permissions"
+                    placeholder="nostr+walletconnect://..."
+                    value={uri}
+                    onChange={(e) => setUri(e.target.value)}
+                    rows={3}
+                    fontFamily="mono"
+                  />
+                </Flex>
               </TabPanel>
             </TabPanels>
           </Tabs>
