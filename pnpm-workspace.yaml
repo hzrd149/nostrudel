@@ -5,3 +5,8 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - nostr-idb@6.0.0
   - applesauce-core@7.1.3
+  - "@kehto/acl@0.20.8"
+  - "@kehto/firewall@0.11.1"
+  - "@kehto/runtime@0.32.0"
+  - "@kehto/services@0.36.1"
+  - "@kehto/shell@0.37.1"
