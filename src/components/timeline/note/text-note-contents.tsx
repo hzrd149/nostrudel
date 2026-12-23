@@ -32,8 +32,16 @@ import { components } from "../../content";
 import { nipDefinitions } from "../../content/transform/nip-notation";
 import { bipDefinitions } from "../../content/transform/bip-notation";
 import { moneroAddresses } from "../../content/transform/monero-address";
+import { nanoAddresses } from "../../content/transform/nano-address";
 
-const transformers = [...textNoteTransformers, galleries, nipDefinitions, bipDefinitions, moneroAddresses];
+const transformers = [
+  ...textNoteTransformers,
+  galleries,
+  nipDefinitions,
+  bipDefinitions,
+  moneroAddresses,
+  nanoAddresses,
+];
 
 export type TextNoteContentsProps = {
   event: NostrEvent | EventTemplate | string;

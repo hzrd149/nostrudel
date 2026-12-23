@@ -61,6 +61,7 @@ import Modem02 from "./icons/modem-02";
 import Edit04 from "./icons/edit-04";
 import Camera01 from "./icons/camera-01";
 import Monero from "./icons/monero";
+import Nano from "./icons/nano";
 
 const defaultProps: IconProps = { boxSize: 4 };
 
@@ -88,6 +89,7 @@ export const ChevronRightIcon = ChevronRight;
 
 export const LightningIcon = Zap;
 export const MoneroIcon = Monero;
+export const NanoIcon = Nano;
 export const RelayIcon = Modem02;
 export const MediaServerIcon = Database01;
 export const BroadcastEventIcon = Share07;
