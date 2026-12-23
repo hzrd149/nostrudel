@@ -14,9 +14,10 @@ import {
 import { bipDefinitions } from "../../../../components/content/transform/bip-notation";
 import { nipDefinitions } from "../../../../components/content/transform/nip-notation";
 import { moneroAddresses } from "../../../../components/content/transform/monero-address";
+import { nanoAddresses } from "../../../../components/content/transform/nano-address";
 
 const StreamChatMessageContentSymbol = Symbol.for("stream-chat-message-content");
-const transformers = [...textNoteTransformers, nipDefinitions, bipDefinitions, moneroAddresses];
+const transformers = [...textNoteTransformers, nipDefinitions, bipDefinitions, moneroAddresses, nanoAddresses];
 const linkRenderers = [renderImageUrl, renderWavlakeUrl, renderSoundCloudUrl, renderGenericUrl];
 
 const ChatMessageContent = React.memo(({ event }: { event: NostrEvent }) => {

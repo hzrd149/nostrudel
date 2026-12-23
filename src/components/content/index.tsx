@@ -12,10 +12,12 @@ import LightningInvoice from "./components/lightning";
 import { NostrMentionCard, NostrMentionLink } from "./components/mention";
 import NipDefinition from "./components/nip";
 import MoneroAddress from "./components/monero";
+import NanoAddress from "./components/nano";
 import HashtagLink from "./links/hashtag";
 import { type BIPToken } from "./transform/bip-notation";
 import { type NIPToken } from "./transform/nip-notation";
 import { type MoneroAddressToken } from "./transform/monero-address";
+import { type NanoAddressToken } from "./transform/nano-address";
 
 type ExtendedComponentMap = ComponentMap & {
   cashu?: ComponentType<{ node: CashuToken }>;
@@ -23,6 +25,7 @@ type ExtendedComponentMap = ComponentMap & {
   nip?: ComponentType<{ node: NIPToken }>;
   bip?: ComponentType<{ node: BIPToken }>;
   monero?: ComponentType<{ node: MoneroAddressToken }>;
+  nano?: ComponentType<{ node: NanoAddressToken }>;
 };
 
 export const components: ExtendedComponentMap = {
@@ -37,6 +40,7 @@ export const components: ExtendedComponentMap = {
   gallery: ({ node }) => <ImageGallery images={node.links} />,
   lightning: ({ node }) => <LightningInvoice invoice={node.invoice} />,
   monero: MoneroAddress,
+  nano: NanoAddress,
 };
 
 export const onlyLinkComponents: ComponentMap = {
@@ -48,6 +52,7 @@ export const onlyLinkComponents: ComponentMap = {
   nip: NipDefinition,
   bip: BipDefinition,
   monero: MoneroAddress,
+  nano: NanoAddress,
   // Disabled components that do not render a link
   // cashu: Cashu,
   // gallery: ({ node }) => <ImageGallery images={node.links} />,

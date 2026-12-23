@@ -9,6 +9,7 @@ import { renderGenericUrl } from "../content/links";
 import { nipDefinitions } from "../content/transform/nip-notation";
 import { bipDefinitions } from "../content/transform/bip-notation";
 import { moneroAddresses } from "../content/transform/monero-address";
+import { nanoAddresses } from "../content/transform/nano-address";
 
 const transformers = [
   blossomURIs,
@@ -19,6 +20,7 @@ const transformers = [
   nipDefinitions,
   bipDefinitions,
   moneroAddresses,
+  nanoAddresses,
 ];
 
 const linkRenderers = [renderGenericUrl];
