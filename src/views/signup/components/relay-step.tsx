@@ -32,13 +32,13 @@ function RelayButton({ url, selected, onClick }: { url: string; selected: boolea
 }
 
 const recommendedRelays = [
-  "wss://welcome.nostr.wine",
+  "wss://relay.primal.net",
   "wss://nos.lol",
   "wss://purplerelay.com",
   "wss://nostr.bitcoiner.social",
-  "wss://nostr-pub.wellorder.net",
+  "wss://relay.nostrcheck.me",
 ];
-const defaultRelaySelection = new Set(["wss://nos.lol", "wss://welcome.nostr.wine"]);
+const defaultRelaySelection = new Set(["wss://nos.lol", "wss://relay.primal.net"]);
 
 export default function RelayStep({ onSubmit, onBack }: { onSubmit: (relays: string[]) => void; onBack: () => void }) {
   const [relays, relayActions] = useSet<string>(defaultRelaySelection);
